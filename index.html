@@ -539,10 +539,10 @@
           Offline field-calibration and live telemetry client for compatible EFI controllers over wired USB OTG. Signed for partner distribution with no network permissions or background telemetry uploads.
         </p>
         <div class="actions">
-          <a class="btn-primary" id="download-btn" href="./EFI-Go-1.0.1.apk" download>
-            Download APK (1.0.1)
+          <a class="btn-primary" id="download-btn" href="https://github.com/zxc123code/efi-go/releases/latest/download/EFI-Go-1.0.1.apk" download>
+            Download EFI Go 1.0.1 (.apk)
           </a>
-          <a class="btn-secondary" id="releases-btn" href="#" target="_blank" rel="noopener noreferrer" style="display: none;">
+          <a class="btn-secondary" id="releases-btn" href="https://github.com/zxc123code/efi-go/releases" target="_blank" rel="noopener noreferrer">
             Release Archive
           </a>
         </div>
@@ -572,7 +572,7 @@
           </div>
           <div class="spec-row">
             <dt>File Size</dt>
-            <dd id="meta-size">Signed Release APK</dd>
+            <dd id="meta-size">3.64 MB</dd>
           </div>
           <div class="spec-row">
             <dt>Minimum OS</dt>
@@ -600,7 +600,7 @@
           <span class="checksum-label">SHA-256 Digest</span>
           <button type="button" class="copy-btn" id="copy-sha-btn">Copy SHA-256</button>
         </div>
-        <pre class="mono-block" id="meta-sha256">Compute after running assembleGoRelease with release keystore</pre>
+        <pre class="mono-block" id="meta-sha256">F94543B4A68290F30CEDB9342B97A54F166A99522674416D7F6BC6A60E0ACE6D</pre>
         <div class="checksum-label">Terminal Verification</div>
         <pre class="mono-block" id="verify-cmd">sha256sum EFI-Go-1.0.1.apk</pre>
       </div>
@@ -661,14 +661,14 @@
     // Partner Release Configuration (Edit before pushing to GitHub Pages)
     // =========================================================================
     const RELEASE_CONFIG = {
-      githubOwner: "", // e.g. "your-org"
-      githubRepo: "",  // e.g. "efi-go-releases"
+      githubOwner: "zxc123code",
+      githubRepo: "efi-go",
       version: "1.0.1",
       versionCode: 2,
       releaseDate: "2026-12-31",
       apkFileName: "EFI-Go-1.0.1.apk",
-      apkSize: "Signed Release APK",
-      sha256: "Compute after running assembleGoRelease with release keystore",
+      apkSize: "3.64 MB",
+      sha256: "F94543B4A68290F30CEDB9342B97A54F166A99522674416D7F6BC6A60E0ACE6D",
       notes: [
         "Configured for EFI Go (com.zd.android.go.efi) with offline-only USB OTG communication.",
         "Oscilloscope time windows aligned to strict real-time spans (3s / 10s / 30s, default 10s).",
