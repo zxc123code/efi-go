@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EFI Go for Android — Releases</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --surface-subtle: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --ink: #0f172a;
+      --ink-secondary: #334155;
+      --muted: #64748b;
+      --accent: #1d4ed8;
+      --accent-hover: #1e40af;
+      --accent-tint: #eff6ff;
+      --ok: #15803d;
+      --ok-bg: #f0fdf4;
+      --ok-border: #bbf7d0;
+      --sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent);
+    }
+
+    code {
+      font-family: var(--mono);
+      font-size: 0.9em;
+    }
+
+    .topbar {
+      border-bottom: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.92);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(8px);
+    }
+
+    .topbar-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      background: var(--ink);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .brand-tag {
+      color: var(--muted);
+      font-weight: 500;
+      font-size: 13px;
+      padding-left: 8px;
+      border-left: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .nav a {
+      color: var(--ink-secondary);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .nav a:hover {
+      color: var(--ink);
+    }
+
+    .page {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 40px 24px 72px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.95fr);
+      gap: 36px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid var(--border);
+      align-items: start;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      margin: 0 0 12px;
+      font-size: 36px;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .lead {
+      margin: 0 0 24px;
+      font-size: 16px;
+      color: var(--ink-secondary);
+      max-width: 56ch;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--accent);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+      padding: 12px 20px;
+      border-radius: 8px;
+      border: 1px solid var(--accent);
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg);
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 14px;
+      padding: 12px 16px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface);
+    }
+
+    .sync-status {
+      margin-top: 12px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .spec-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 20px;
+    }
+
+    .spec-title {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin: 0 0 12px;
+    }
+
+    .spec-table {
+      margin: 0;
+      display: grid;
+      gap: 9px;
+      font-size: 13px;
+    }
+
+    .spec-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .spec-row:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .spec-row dt {
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .spec-row dd {
+      margin: 0;
+      color: var(--ink);
+      font-weight: 600;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      word-break: break-word;
+    }
+
+    .section {
+      padding: 36px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section:last-of-type {
+      border-bottom: none;
+    }
+
+    .section h2 {
+      margin: 0 0 6px;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    .section-desc {
+      margin: 0 0 18px;
+      font-size: 14px;
+      color: var(--ink-secondary);
+    }
+
+    .checksum-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .checksum-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .checksum-label {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+
+    .copy-btn {
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .copy-btn:hover {
+      background: var(--surface-subtle);
+    }
+
+    .mono-block {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 10px 12px;
+      font-family: var(--mono);
+      font-size: 12.5px;
+      color: var(--ink);
+      overflow-x: auto;
+      word-break: break-all;
+      margin: 0;
+    }
+
+    .install-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) 240px;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .steps {
+      margin: 0;
+      padding-left: 20px;
+      display: grid;
+      gap: 12px;
+      color: var(--ink-secondary);
+      font-size: 14px;
+    }
+
+    .steps strong {
+      color: var(--ink);
+    }
+
+    .note-box {
+      margin-top: 16px;
+      background: var(--surface);
+      border-left: 3px solid var(--accent);
+      padding: 10px 14px;
+      font-size: 13px;
+      color: var(--ink-secondary);
+    }
+
+    .handoff-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .handoff-head {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    .qr-toggle {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--bg);
+      padding: 2px;
+    }
+
+    .qr-toggle button {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 7px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .qr-toggle button.active {
+      background: var(--ink);
+      color: #ffffff;
+    }
+
+    .qr-frame {
+      width: 152px;
+      height: 152px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px;
+    }
+
+    .qr-frame svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .handoff-caption {
+      font-size: 11.5px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .release-entry {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 20px;
+    }
+
+    .release-entry-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .release-tag {
+      font-family: var(--mono);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .release-date {
+      font-size: 12.5px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .release-list {
+      margin: 0;
+      padding-left: 18px;
+      display: grid;
+      gap: 6px;
+      font-size: 14px;
+      color: var(--ink-secondary);
+    }
+
+    .footer {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 20px 24px 40px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 820px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+      .install-layout {
+        grid-template-columns: 1fr;
+      }
+      .handoff-box {
+        width: fit-content;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .hero h1 {
+        font-size: 28px;
+      }
+      .nav {
+        gap: 12px;
+      }
+      .brand-tag {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark">GO</span>
+        <span>EFI Go</span>
+        <span class="brand-tag">Android Release</span>
+      </a>
+      <nav class="nav" aria-label="Page sections">
+        <a href="#top">Download</a>
+        <a href="#verification">Verification</a>
+        <a href="#install">Install</a>
+        <a href="#changelog">Changelog</a>
+        <a id="nav-releases" href="#" target="_blank" rel="noopener noreferrer" style="display: none;">GitHub Releases</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page" id="top">
+    <section class="hero">
+      <div>
+        <div class="eyebrow" id="hero-eyebrow">RELEASE 1.0.1 · BUILD 2</div>
+        <h1>EFI Go for Android</h1>
+        <p class="lead">
+          Offline field-calibration and live telemetry client for compatible EFI controllers over wired USB OTG. Signed for partner distribution with no network permissions or background telemetry uploads.
+        </p>
+        <div class="actions">
+          <a class="btn-primary" id="download-btn" href="./EFI-Go-1.0.1.apk" download>
+            Download APK (1.0.1)
+          </a>
+          <a class="btn-secondary" id="releases-btn" href="#" target="_blank" rel="noopener noreferrer" style="display: none;">
+            Release Archive
+          </a>
+        </div>
+        <div class="sync-status" id="source-status">
+          Static metadata active. Set <code>githubOwner</code> and <code>githubRepo</code> to enable automatic GitHub Releases lookup.
+        </div>
+      </div>
+
+      <aside class="spec-panel" aria-label="Release specifications">
+        <h2 class="spec-title">Release Specifications</h2>
+        <dl class="spec-table">
+          <div class="spec-row">
+            <dt>Package ID</dt>
+            <dd><code>com.zd.android.go.efi</code></dd>
+          </div>
+          <div class="spec-row">
+            <dt>Version</dt>
+            <dd id="meta-version">1.0.1 (2)</dd>
+          </div>
+          <div class="spec-row">
+            <dt>Released</dt>
+            <dd id="meta-date">2026-12-31</dd>
+          </div>
+          <div class="spec-row">
+            <dt>Artifact</dt>
+            <dd id="meta-filename">EFI-Go-1.0.1.apk</dd>
+          </div>
+          <div class="spec-row">
+            <dt>File Size</dt>
+            <dd id="meta-size">Signed Release APK</dd>
+          </div>
+          <div class="spec-row">
+            <dt>Minimum OS</dt>
+            <dd>Android 8.0 (API 26)</dd>
+          </div>
+          <div class="spec-row">
+            <dt>Network Access</dt>
+            <dd>Offline Only (No INTERNET permission)</dd>
+          </div>
+          <div class="spec-row">
+            <dt>Interface</dt>
+            <dd>USB Serial (OTG)</dd>
+          </div>
+        </dl>
+      </aside>
+    </section>
+
+    <section class="section" id="verification">
+      <h2>Package Integrity</h2>
+      <p class="section-desc">
+        Verify the downloaded APK matches the published SHA-256 digest before field deployment. Updates signed with the same release key install cleanly in place without clearing saved presets.
+      </p>
+      <div class="checksum-card">
+        <div class="checksum-head">
+          <span class="checksum-label">SHA-256 Digest</span>
+          <button type="button" class="copy-btn" id="copy-sha-btn">Copy SHA-256</button>
+        </div>
+        <pre class="mono-block" id="meta-sha256">Compute after running assembleGoRelease with release keystore</pre>
+        <div class="checksum-label">Terminal Verification</div>
+        <pre class="mono-block" id="verify-cmd">sha256sum EFI-Go-1.0.1.apk</pre>
+      </div>
+    </section>
+
+    <section class="section" id="install">
+      <h2>Installation</h2>
+      <p class="section-desc">
+        Direct APK installation for field laptops, workshop tablets, and Android handsets.
+      </p>
+      <div class="install-layout">
+        <div>
+          <ol class="steps">
+            <li>Download the <code>.apk</code> package using <strong>Chrome</strong> or the device system browser.</li>
+            <li>Open the downloaded file from the browser Downloads list or Android Files app.</li>
+            <li>If prompted on first installation, grant <strong>Install unknown apps</strong> permission for your browser, then confirm <strong>Install</strong> (or <strong>Update</strong>).</li>
+            <li>Connect your Android device to your ECU with a USB OTG adapter and accept the USB host access prompt.</li>
+          </ol>
+          <div class="note-box">
+            <strong>Note:</strong> Download directly in a standard system browser. Embedded webviews inside messaging apps commonly restrict <code>.apk</code> file downloads.
+          </div>
+        </div>
+
+        <aside class="handoff-box" aria-label="Mobile handoff QR code">
+          <div class="handoff-head">
+            <span>Mobile Handoff</span>
+            <div class="qr-toggle" role="group" aria-label="QR target mode">
+              <button type="button" id="qr-mode-apk" class="active">APK</button>
+              <button type="button" id="qr-mode-page">Page</button>
+            </div>
+          </div>
+          <div class="qr-frame" id="qr-container" aria-label="Download QR Code"></div>
+          <div class="handoff-caption" id="qr-caption">Scan to download APK directly</div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="changelog">
+      <h2>Release Notes</h2>
+      <p class="section-desc">Changes included in the latest partner release.</p>
+      <article class="release-entry">
+        <div class="release-entry-head">
+          <span class="release-tag" id="changelog-tag">v1.0.1</span>
+          <span class="release-date" id="changelog-date">2026-12-31</span>
+        </div>
+        <ul class="release-list" id="release-notes"></ul>
+      </article>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>EFI Go Partner Distribution · Android 8.0+ (API 26)</span>
+    <span>Package <code>com.zd.android.go.efi</code></span>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // Partner Release Configuration (Edit before pushing to GitHub Pages)
+    // =========================================================================
+    const RELEASE_CONFIG = {
+      githubOwner: "", // e.g. "your-org"
+      githubRepo: "",  // e.g. "efi-go-releases"
+      version: "1.0.1",
+      versionCode: 2,
+      releaseDate: "2026-12-31",
+      apkFileName: "EFI-Go-1.0.1.apk",
+      apkSize: "Signed Release APK",
+      sha256: "Compute after running assembleGoRelease with release keystore",
+      notes: [
+        "Configured for EFI Go (com.zd.android.go.efi) with offline-only USB OTG communication.",
+        "Oscilloscope time windows aligned to strict real-time spans (3s / 10s / 30s, default 10s).",
+        "VE calibration workflow updated: hold-to-repeat step controls (-5 / -1 / +1 / +5), sticky X/Y axes on zoom, and Write ECU terminology."
+      ]
+    };
+
+    // =========================================================================
+    // Pure Native JS ISO/IEC 18004 QR Encoder (Byte Mode, ECC Level L, V1..V10)
+    // Zero external CDN dependencies so QR rendering always works offline/global.
+    // =========================================================================
+    const QrSvg = (() => {
+      const VERSIONS = [
+        null,
+        { size: 21, dataCw: 19, ecPer: 7, g1Count: 1, g1Data: 19, g2Count: 0, g2Data: 0, rem: 0, align: [] },
+        { size: 25, dataCw: 34, ecPer: 10, g1Count: 1, g1Data: 34, g2Count: 0, g2Data: 0, rem: 7, align: [6, 18] },
+        { size: 29, dataCw: 55, ecPer: 15, g1Count: 1, g1Data: 55, g2Count: 0, g2Data: 0, rem: 7, align: [6, 22] },
+        { size: 33, dataCw: 80, ecPer: 20, g1Count: 1, g1Data: 80, g2Count: 0, g2Data: 0, rem: 7, align: [6, 26] },
+        { size: 37, dataCw: 108, ecPer: 26, g1Count: 1, g1Data: 108, g2Count: 0, g2Data: 0, rem: 7, align: [6, 30] },
+        { size: 41, dataCw: 136, ecPer: 18, g1Count: 2, g1Data: 68, g2Count: 0, g2Data: 0, rem: 7, align: [6, 34] },
+        { size: 45, dataCw: 156, ecPer: 20, g1Count: 2, g1Data: 78, g2Count: 0, g2Data: 0, rem: 0, align: [6, 22, 38] },
+        { size: 49, dataCw: 194, ecPer: 24, g1Count: 2, g1Data: 97, g2Count: 0, g2Data: 0, rem: 0, align: [6, 24, 42] },
+        { size: 53, dataCw: 232, ecPer: 30, g1Count: 2, g1Data: 116, g2Count: 0, g2Data: 0, rem: 0, align: [6, 26, 46] },
+        { size: 57, dataCw: 274, ecPer: 18, g1Count: 2, g1Data: 68, g2Count: 2, g2Data: 69, rem: 0, align: [6, 28, 50] }
+      ];
+
+      const GF_EXP = new Uint8Array(512);
+      const GF_LOG = new Uint8Array(256);
+      {
+        let x = 1;
+        for (let i = 0; i < 255; i++) {
+          GF_EXP[i] = x;
+          GF_LOG[x] = i;
+          x <<= 1;
+          if (x & 0x100) x ^= 0x11d;
+        }
+        for (let i = 255; i < 512; i++) GF_EXP[i] = GF_EXP[i - 255];
+      }
+
+      function gfMul(a, b) {
+        return a === 0 || b === 0 ? 0 : GF_EXP[GF_LOG[a] + GF_LOG[b]];
+      }
+
+      function rsGenPoly(degree) {
+        let poly = [1];
+        for (let i = 0; i < degree; i++) {
+          const next = new Array(poly.length + 1).fill(0);
+          const factor = GF_EXP[i];
+          for (let j = 0; j < poly.length; j++) {
+            next[j] ^= poly[j];
+            next[j + 1] ^= gfMul(poly[j], factor);
+          }
+          poly = next;
+        }
+        return poly;
+      }
+
+      function rsRemainder(data, ecLen) {
+        const gen = rsGenPoly(ecLen);
+        const rem = new Uint8Array(ecLen);
+        for (let i = 0; i < data.length; i++) {
+          const factor = data[i] ^ rem[0];
+          for (let j = 0; j < ecLen - 1; j++) rem[j] = rem[j + 1];
+          rem[ecLen - 1] = 0;
+          if (factor !== 0) {
+            for (let j = 0; j < ecLen; j++) rem[j] ^= gfMul(gen[j + 1], factor);
+          }
+        }
+        return rem;
+      }
+
+      function bchFormat(mask) {
+        const data = (0b01 << 3) | mask;
+        let d = data << 10;
+        for (let i = 4; i >= 0; i--) {
+          if ((d >> (i + 10)) & 1) d ^= 0x537 << i;
+        }
+        return ((data << 10) | d) ^ 0x5412;
+      }
+
+      function bchVersion(ver) {
+        let d = ver << 12;
+        for (let i = 5; i >= 0; i--) {
+          if ((d >> (i + 12)) & 1) d ^= 0x1f25 << i;
+        }
+        return (ver << 12) | d;
+      }
+
+      function pickVersion(byteLen) {
+        for (let v = 1; v < VERSIONS.length; v++) {
+          const countBits = v >= 10 ? 16 : 8;
+          const totalBits = VERSIONS[v].dataCw * 8;
+          if (4 + countBits + byteLen * 8 <= totalBits) return v;
+        }
+        return -1;
+      }
+
+      function encodeBytes(text) {
+        return new TextEncoder().encode(text);
+      }
+
+      function buildCodewords(bytes, ver) {
+        const spec = VERSIONS[ver];
+        const bits = [];
+        const pushBits = (val, len) => {
+          for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1);
+        };
+        pushBits(0b0100, 4);
+        pushBits(bytes.length, ver >= 10 ? 16 : 8);
+        for (const b of bytes) pushBits(b, 8);
+        const maxBits = spec.dataCw * 8;
+        const termLen = Math.min(4, maxBits - bits.length);
+        pushBits(0, termLen);
+        while (bits.length % 8 !== 0) bits.push(0);
+        const data = new Uint8Array(spec.dataCw);
+        for (let i = 0; i < bits.length / 8; i++) {
+          let b = 0;
+          for (let k = 0; k < 8; k++) b = (b << 1) | bits[i * 8 + k];
+          data[i] = b;
+        }
+        const pads = [0xec, 0x11];
+        for (let i = bits.length / 8, p = 0; i < data.length; i++, p ^= 1) {
+          data[i] = pads[p];
+        }
+
+        const dataBlocks = [];
+        const ecBlocks = [];
+        let offset = 0;
+        const addGroup = (count, len) => {
+          for (let i = 0; i < count; i++) {
+            const slice = data.slice(offset, offset + len);
+            offset += len;
+            dataBlocks.push(slice);
+            ecBlocks.push(rsRemainder(slice, spec.ecPer));
+          }
+        };
+        addGroup(spec.g1Count, spec.g1Data);
+        addGroup(spec.g2Count, spec.g2Data);
+
+        const out = [];
+        const maxDataLen = Math.max(...dataBlocks.map((b) => b.length));
+        for (let i = 0; i < maxDataLen; i++) {
+          for (const blk of dataBlocks) if (i < blk.length) out.push(blk[i]);
+        }
+        for (let i = 0; i < spec.ecPer; i++) {
+          for (const blk of ecBlocks) out.push(blk[i]);
+        }
+
+        const bitStream = [];
+        for (const cw of out) {
+          for (let i = 7; i >= 0; i--) bitStream.push((cw >> i) & 1);
+        }
+        for (let i = 0; i < spec.rem; i++) bitStream.push(0);
+        return bitStream;
+      }
+
+      function createBaseMatrix(ver) {
+        const spec = VERSIONS[ver];
+        const size = spec.size;
+        const grid = Array.from({ length: size }, () => new Int8Array(size));
+        const func = Array.from({ length: size }, () => new Uint8Array(size));
+        const setFunc = (r, c, dark) => {
+          if (r < 0 || r >= size || c < 0 || c >= size) return;
+          grid[r][c] = dark ? 1 : 0;
+          func[r][c] = 1;
+        };
+
+        const placeFinder = (top, left) => {
+          for (let dr = -1; dr <= 7; dr++) {
+            for (let dc = -1; dc <= 7; dc++) {
+              const r = top + dr;
+              const c = left + dc;
+              if (r < 0 || r >= size || c < 0 || c >= size) continue;
+              const inSep = dr === -1 || dr === 7 || dc === -1 || dc === 7;
+              const dark = !inSep && (
+                dr === 0 || dr === 6 || dc === 0 || dc === 6 ||
+                (dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4)
+              );
+              setFunc(r, c, dark);
+            }
+          }
+        };
+        placeFinder(0, 0);
+        placeFinder(0, size - 7);
+        placeFinder(size - 7, 0);
+
+        for (let i = 8; i < size - 8; i++) {
+          setFunc(6, i, i % 2 === 0);
+          setFunc(i, 6, i % 2 === 0);
+        }
+
+        for (const ar of spec.align) {
+          for (const ac of spec.align) {
+            if ((ar === 6 && ac === 6) || (ar === 6 && ac === size - 7) || (ar === size - 7 && ac === 6)) continue;
+            for (let dr = -2; dr <= 2; dr++) {
+              for (let dc = -2; dc <= 2; dc++) {
+                const dark = Math.max(Math.abs(dr), Math.abs(dc)) !== 1;
+                setFunc(ar + dr, ac + dc, dark);
+              }
+            }
+          }
+        }
+
+        setFunc(size - 8, 8, true);
+
+        for (let i = 0; i <= 8; i++) {
+          if (i !== 6) {
+            setFunc(8, i, false);
+            setFunc(i, 8, false);
+          }
+        }
+        for (let i = 0; i < 8; i++) {
+          setFunc(8, size - 1 - i, false);
+          if (i < 7) setFunc(size - 1 - i, 8, false);
+        }
+
+        if (ver >= 7) {
+          const vBits = bchVersion(ver);
+          for (let i = 0; i < 18; i++) {
+            const bit = Boolean((vBits >> i) & 1);
+            const r = Math.floor(i / 3);
+            const c = size - 11 + (i % 3);
+            setFunc(r, c, bit);
+            setFunc(c, r, bit);
+          }
+        }
+        return { size, grid, func };
+      }
+
+      function placeData(size, grid, func, bits) {
+        let idx = 0;
+        for (let right = size - 1; right >= 1; right -= 2) {
+          if (right === 6) right = 5;
+          const upward = ((size - 1 - right) & 2) === 0;
+          for (let step = 0; step < size; step++) {
+            const r = upward ? size - 1 - step : step;
+            for (let dx = 0; dx < 2; dx++) {
+              const c = right - dx;
+              if (!func[r][c]) {
+                grid[r][c] = idx < bits.length ? bits[idx++] : 0;
+              }
+            }
+          }
+        }
+      }
+
+      function applyFormat(size, grid, mask) {
+        const fmt = bchFormat(mask);
+        for (let i = 0; i <= 5; i++) grid[8][i] = (fmt >> i) & 1;
+        grid[8][7] = (fmt >> 6) & 1;
+        grid[8][8] = (fmt >> 7) & 1;
+        grid[7][8] = (fmt >> 8) & 1;
+        for (let i = 9; i < 15; i++) grid[14 - i][8] = (fmt >> i) & 1;
+
+        for (let i = 0; i < 8; i++) grid[8][size - 1 - i] = (fmt >> (14 - i)) & 1;
+        for (let i = 0; i < 7; i++) grid[size - 7 + i][8] = (fmt >> i) & 1;
+      }
+
+      function maskBit(mask, r, c) {
+        switch (mask) {
+          case 0: return (r + c) % 2 === 0;
+          case 1: return r % 2 === 0;
+          case 2: return c % 3 === 0;
+          case 3: return (r + c) % 3 === 0;
+          case 4: return (Math.floor(r / 2) + Math.floor(c / 3)) % 2 === 0;
+          case 5: return ((r * c) % 2 + (r * c) % 3) === 0;
+          case 6: return (((r * c) % 2 + (r * c) % 3) % 2) === 0;
+          case 7: return (((r + c) % 2 + (r * c) % 3) % 2) === 0;
+          default: return false;
+        }
+      }
+
+      function penalty(size, grid) {
+        let score = 0;
+        for (let r = 0; r < size; r++) {
+          let run = 1;
+          for (let c = 1; c < size; c++) {
+            if (grid[r][c] === grid[r][c - 1]) {
+              run++;
+              if (run === 5) score += 3;
+              else if (run > 5) score += 1;
+            } else run = 1;
+          }
+        }
+        for (let c = 0; c < size; c++) {
+          let run = 1;
+          for (let r = 1; r < size; r++) {
+            if (grid[r][c] === grid[r - 1][c]) {
+              run++;
+              if (run === 5) score += 3;
+              else if (run > 5) score += 1;
+            } else run = 1;
+          }
+        }
+        for (let r = 0; r < size - 1; r++) {
+          for (let c = 0; c < size - 1; c++) {
+            const sum = grid[r][c] + grid[r][c + 1] + grid[r + 1][c] + grid[r + 1][c + 1];
+            if (sum === 0 || sum === 4) score += 3;
+          }
+        }
+        const match11 = (seq) =>
+          seq[0] === 1 && seq[1] === 0 && seq[2] === 1 && seq[3] === 1 && seq[4] === 1 &&
+          seq[5] === 0 && seq[6] === 1 && seq[7] === 0 && seq[8] === 0 && seq[9] === 0 && seq[10] === 0;
+        const match11Rev = (seq) =>
+          seq[0] === 0 && seq[1] === 0 && seq[2] === 0 && seq[3] === 0 && seq[4] === 1 &&
+          seq[5] === 0 && seq[6] === 1 && seq[7] === 1 && seq[8] === 1 && seq[9] === 0 && seq[10] === 1;
+        for (let r = 0; r < size; r++) {
+          for (let c = 0; c <= size - 11; c++) {
+            const s = grid[r].slice(c, c + 11);
+            if (match11(s) || match11Rev(s)) score += 40;
+          }
+        }
+        for (let c = 0; c < size; c++) {
+          for (let r = 0; r <= size - 11; r++) {
+            const s = [];
+            for (let k = 0; k < 11; k++) s.push(grid[r + k][c]);
+            if (match11(s) || match11Rev(s)) score += 40;
+          }
+        }
+        let dark = 0;
+        for (let r = 0; r < size; r++) for (let c = 0; c < size; c++) if (grid[r][c]) dark++;
+        const pct = (dark * 100) / (size * size);
+        const diff = Math.floor(Math.abs(pct - 50) / 5);
+        return score + diff * 10;
+      }
+
+      function toSvg(text) {
+        const bytes = encodeBytes(text);
+        const ver = pickVersion(bytes.length);
+        if (ver < 1) {
+          return '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><text x="50" y="54" text-anchor="middle" font-size="10" fill="#0f172a">URL too long</text></svg>';
+        }
+        const bits = buildCodewords(bytes, ver);
+        const base = createBaseMatrix(ver);
+        placeData(base.size, base.grid, base.func, bits);
+
+        let bestScore = Infinity;
+        let bestGrid = null;
+        for (let m = 0; m < 8; m++) {
+          const g = base.grid.map((row, r) =>
+            row.map((val, c) => (base.func[r][c] ? val : (val ^ (maskBit(m, r, c) ? 1 : 0))))
+          );
+          applyFormat(base.size, g, m);
+          const sc = penalty(base.size, g);
+          if (sc < bestScore) {
+            bestScore = sc;
+            bestGrid = g;
+          }
+        }
+
+        const quiet = 2;
+        const total = base.size + quiet * 2;
+        let rects = "";
+        for (let r = 0; r < base.size; r++) {
+          for (let c = 0; c < base.size; c++) {
+            if (bestGrid[r][c]) {
+              rects += `<rect x="${c + quiet}" y="${r + quiet}" width="1" height="1"/>`;
+            }
+          }
+        }
+        return `<svg viewBox="0 0 ${total} ${total}" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges"><rect width="${total}" height="${total}" fill="#ffffff"/><g fill="#0f172a">${rects}</g></svg>`;
+      }
+
+      return { toSvg };
+    })();
+
+    // =========================================================================
+    // Page Hydration + Optional GitHub Releases Latest Sync
+    // =========================================================================
+    const currentState = {
+      version: RELEASE_CONFIG.version,
+      versionCode: RELEASE_CONFIG.versionCode,
+      releaseDate: RELEASE_CONFIG.releaseDate,
+      apkFileName: RELEASE_CONFIG.apkFileName,
+      apkSize: RELEASE_CONFIG.apkSize,
+      sha256: RELEASE_CONFIG.sha256,
+      downloadUrl: `./${RELEASE_CONFIG.apkFileName}`,
+      releasesUrl: "",
+      notes: [...RELEASE_CONFIG.notes],
+      qrMode: "apk"
+    };
+
+    function formatBytes(bytes) {
+      if (!Number.isFinite(bytes) || bytes <= 0) return RELEASE_CONFIG.apkSize;
+      return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+    }
+
+    function computeFallbackDownloadUrl() {
+      const owner = RELEASE_CONFIG.githubOwner.trim();
+      const repo = RELEASE_CONFIG.githubRepo.trim();
+      if (owner && repo) {
+        return `https://github.com/${owner}/${repo}/releases/latest/download/${encodeURIComponent(RELEASE_CONFIG.apkFileName)}`;
+      }
+      return `./${RELEASE_CONFIG.apkFileName}`;
+    }
+
+    function renderState() {
+      document.getElementById("hero-eyebrow").textContent = `RELEASE ${currentState.version} \u00B7 BUILD ${currentState.versionCode}`;
+      document.getElementById("meta-version").textContent = `${currentState.version} (${currentState.versionCode})`;
+      document.getElementById("meta-date").textContent = currentState.releaseDate;
+      document.getElementById("meta-filename").textContent = currentState.apkFileName;
+      document.getElementById("meta-size").textContent = currentState.apkSize;
+      document.getElementById("meta-sha256").textContent = currentState.sha256;
+      document.getElementById("verify-cmd").textContent = `sha256sum ${currentState.apkFileName}`;
+      document.getElementById("changelog-tag").textContent = `v${currentState.version}`;
+      document.getElementById("changelog-date").textContent = currentState.releaseDate;
+
+      const dlBtn = document.getElementById("download-btn");
+      dlBtn.textContent = `Download EFI Go ${currentState.version} (.apk)`;
+      dlBtn.href = currentState.downloadUrl;
+      dlBtn.setAttribute("download", currentState.apkFileName);
+
+      const relBtn = document.getElementById("releases-btn");
+      const navRel = document.getElementById("nav-releases");
+      if (currentState.releasesUrl) {
+        relBtn.href = currentState.releasesUrl;
+        relBtn.style.display = "inline-flex";
+        navRel.href = currentState.releasesUrl;
+        navRel.style.display = "inline";
+      } else {
+        relBtn.style.display = "none";
+        navRel.style.display = "none";
+      }
+
+      const notesEl = document.getElementById("release-notes");
+      notesEl.innerHTML = "";
+      for (const line of currentState.notes) {
+        const li = document.createElement("li");
+        li.textContent = line;
+        notesEl.appendChild(li);
+      }
+
+      const isHosted = window.location.protocol === "http:" || window.location.protocol === "https:";
+      const pageUrl = isHosted ? window.location.href : currentState.downloadUrl;
+      const qrTarget = currentState.qrMode === "page" ? pageUrl : currentState.downloadUrl;
+      const absQrUrl = qrTarget.startsWith("./") && isHosted
+        ? new URL(qrTarget, window.location.href).href
+        : qrTarget;
+      document.getElementById("qr-container").innerHTML = QrSvg.toSvg(absQrUrl);
+      document.getElementById("qr-caption").textContent =
+        currentState.qrMode === "page"
+          ? "Scan to open this release page"
+          : "Scan to download APK directly";
+
+      document.getElementById("qr-mode-apk").classList.toggle("active", currentState.qrMode === "apk");
+      document.getElementById("qr-mode-page").classList.toggle("active", currentState.qrMode === "page");
+    }
+
+    async function syncFromGitHubReleases() {
+      const owner = RELEASE_CONFIG.githubOwner.trim();
+      const repo = RELEASE_CONFIG.githubRepo.trim();
+      currentState.downloadUrl = computeFallbackDownloadUrl();
+      if (owner && repo) {
+        currentState.releasesUrl = `https://github.com/${owner}/${repo}/releases`;
+      }
+      renderState();
+      if (!owner || !repo) return;
+
+      const statusEl = document.getElementById("source-status");
+      statusEl.textContent = `Checking latest GitHub Release for ${owner}/${repo}...`;
+      try {
+        const resp = await fetch(`https://api.github.com/repos/${owner}/${repo}/releases/latest`, {
+          headers: { Accept: "application/vnd.github+json" }
+        });
+        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+        const release = await resp.json();
+        const apk = Array.isArray(release.assets)
+          ? release.assets.find((a) => typeof a.name === "string" && a.name.toLowerCase().endsWith(".apk"))
+          : null;
+        if (release.tag_name) currentState.version = release.tag_name.replace(/^v/i, "");
+        if (release.published_at) currentState.releaseDate = release.published_at.slice(0, 10);
+        if (apk) {
+          currentState.apkFileName = apk.name;
+          currentState.apkSize = formatBytes(apk.size);
+          currentState.downloadUrl = apk.browser_download_url;
+        }
+        if (typeof release.body === "string" && release.body.trim()) {
+          const shaMatch = release.body.match(/SHA-256[:\s`]*([0-9a-fA-F]{64})/i);
+          if (shaMatch) currentState.sha256 = shaMatch[1].toUpperCase();
+          const parsedLines = release.body
+            .split(/\r?\n/)
+            .map((s) => s.replace(/^[-*\u2022]\s*/, "").trim())
+            .filter((s) => s && !/^SHA-256/i.test(s));
+          if (parsedLines.length > 0) currentState.notes = parsedLines.slice(0, 8);
+        }
+        statusEl.textContent = `Synced from GitHub Releases (${owner}/${repo} \u00B7 ${release.tag_name || currentState.version}).`;
+        renderState();
+      } catch (err) {
+        statusEl.textContent = `Using static release metadata (${owner}/${repo}; API fallback: ${err.message}).`;
+      }
+    }
+
+    document.getElementById("qr-mode-apk").addEventListener("click", () => {
+      currentState.qrMode = "apk";
+      renderState();
+    });
+    document.getElementById("qr-mode-page").addEventListener("click", () => {
+      currentState.qrMode = "page";
+      renderState();
+    });
+    document.getElementById("copy-sha-btn").addEventListener("click", async () => {
+      const btn = document.getElementById("copy-sha-btn");
+      try {
+        await navigator.clipboard.writeText(currentState.sha256);
+        btn.textContent = "Copied";
+        setTimeout(() => { btn.textContent = "Copy SHA-256"; }, 1800);
+      } catch {
+        btn.textContent = "Copy manually";
+      }
+    });
+
+    syncFromGitHubReleases();
+  </script>
+</body>
+</html>
